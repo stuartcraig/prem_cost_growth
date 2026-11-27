@@ -2,15 +2,15 @@
 Identifying seesaw outliers and imputing over them
 
 Stuart Craig
-20261028
+20261127
 */
 
-qui do ~/Dropbox/premium_growth/datawork/code/PG_main.do nodata
+qui do ~/Dropbox/prem_cost_growth/code/PG_main.do nodata
 
 
 
 
-cap confirm file ${ddPG}/PG_premseries.dta
+cap confirm file ${ddPG}/PG_premseries.dta B
 if _rc!=0 {
 	use ${ddPG}/PG_cciio_submissions.dta, clear	
 
@@ -135,24 +135,13 @@ if _rc!=0 {
 	foreach m in p12 p3 {
 	foreach direction in fwd lag {
 
-		if "`direction'"=="fwd" loc stub f
-		if "`direction'"=="lag" loc stub l
-		
-		
-		// What if we log it?
+		// Toggle the outcome variable
 		loc outcome "avg`vt'_`m'"
-		/* Doesn't seem to move much
-		cap drop logout
-		gen logout = log(avg`vt'_`m')
-		loc outcome "logout"
-		*/
-		
 		
 		/*
 		Model: 
 		y_{i,t} = beta_(s,m) y_{i,t-1} + mu_{i} + epsilon
 		*/
-		
 		// Do it forward and backward
 		loc d "l"
 		if "`direction'"=="fwd" loc d "f"
@@ -193,16 +182,7 @@ if _rc!=0 {
 
 // Agreement? 
 	loc k=3 // SDs away from the trend that indicates an outlier
-	// TN large group fixed with k=3
-	// RI large group fixed with k=3
-	
-	// Shut down the lag fwd stuff
-	/*
-	foreach v of varlist z_*fwd {
-		qui replace `v'=0
-	}
-	*/
-	
+		
 	// Premium problems in Part 1 & 2 but NOT Part 3
 	cap drop temp_premprob_p12
 	qui gen temp_premprob_p12 = (abs(z_avgp_p12_lag)>`k' & !missing(z_avgp_p12_lag)) ///
@@ -224,7 +204,6 @@ if _rc!=0 {
 	cap drop temp_imputec
 	qui gen temp_imputec = temp_clmprob_p12 ==1 & temp_clmprob_p3==0
 
-	
 	
 // Specific issuer adjustments
 	if ${lyr}==2024 {
@@ -283,8 +262,7 @@ measures, interpolate
 ------------------------------------------------
 */		
 	
-// Additional cleaning 
-	// (setting the corr series to missing for additional problems)
+
 	cap drop temp_todrop
 	qui gen temp_todrop = 0
 	qui replace temp_todrop = 1 if corr_lives<=0 | corr_prem<=0 | corr_claim<=0
@@ -293,12 +271,6 @@ measures, interpolate
 		qui replace `v' = . if temp_todrop==1
 	}
 	
-	
-	drop temp* z_* i ms hios issuer_code 
-	drop avg* // to recompute post-cleaning
-	rename corr_* *_corr
-	rename *p3 *_p3
-	rename *p12 *_p12
 	
 
 /*
@@ -309,6 +281,14 @@ measures, interpolate
 --------------------------------------------------------
 */
 	
+	// Naming convensions	
+	drop temp* z_* i ms hios issuer_code 
+	drop avg* // to recompute post-cleaning
+	rename corr_* *_corr
+	rename *p3 *_p3
+	rename *p12 *_p12
+	
+	// Collapse
 	gcollapse (sum) *prem* *claim* *lives*, by(state mkt year) fast
 
 	// Original measure

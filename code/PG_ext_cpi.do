@@ -2,15 +2,15 @@
 Import CPI data from FRED
 
 Stuart Craig
-20241218
+20261127
 */
 
-qui do ~/Dropbox/premium_growth/datawork/code/PG_main.do nodata
+qui do ~/Dropbox/prem_cost_growth/code/PG_main.do nodata
 
 // Pull in CPI data from FRED database
 	cap confirm file ${ddPG}/PG_ext_cpi.dta
 	if _rc!=0 {
-		freduse CPIAUCSL, clear
+		import fred CPIAUCSL, clear
 		gen year=year(daten)
 		gcollapse (mean) cpi=CPI, by(year) fast
 		// rebase
