@@ -1,5 +1,4 @@
 temp/
 rawdata/
 deriveddata/
-output/PG*.eps
-output/maps/PG*.eps
+*.eps
