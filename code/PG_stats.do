@@ -1,6 +1,11 @@
+/*-------------------------------------------------------------------PG_stats.do
+Calculate and report key stats for the manuscript
 
+Stuart V Craig
+20261127
+*/
 
-qui do ~/Dropbox/premium_growth/datawork/code/PG_main.do nodata
+qui do ~/Dropbox/prem_cost_growth/code/PG_main.do nodata
 
 
 
@@ -154,100 +159,3 @@ Results section
 	
 exit
 
-
-
-/*
-	STOP
-	
-	STOP
-	
-	
-	
-
-// Compute growth (nominal and percent)
-	hashsort year
-	foreach v of varlist avgp avgc cpi mkup_nom mkup {
-		di "`v' growth:"
-		di "nominal:", _c
-		di %10.2fc `v'[_N] - `v'[1]
-		di "percent:", _c
-		di %4.3f (`v'[_N] - `v'[1])/`v'
-	}
-
-// Share of growth that is claims	
-	hashsort year
-	di (avgc[_N] - avgc[1])/(avgp[_N] - avgp[1])
-	di mkup[_N], mkup[1]
-		
-
-// Range of state level p (page 5)
-	use ${ddPG}/PG_premseries.dta, clear
-	keep if mkt=="comp" & state!="US"
-	keep state year *_R2
-	rename *_R2 *
-	
-	preserve
-		keep if year==2024	
-		hashsort avgp
-		list if inlist(_n,1,_N), noobs
-	restore
-// Ranks in terms of growth rates (page 5)
-	qbys state (year): gen dp = 100*(avgp[_N] - avgp[1])/avgp[1]
-	keep if year==2024
-	hashsort dp
-	list state dp if inlist(_n,1,_N), noobs
-	
-// Ranks in terms of nominal markups	
-	gen mkup_nom = avgp - avgc
-	hashsort mkup_nom
-	list if inlist(_n,26,_N)
-	
-STOP
-	
-	
-	
-	STOP
-	
-	STOP
-	
-	
-	STOP
-	use ${ddPG}/PG_premseries_nat_comp.dta, clear
-
-	gen mkup = prem_avg - claims_avg
-	foreach v of varlist prem_avg claims_avg cpi mkup {
-		di "`v' growth:"
-		di `v'[_N] - `v'[1]
-		di (`v'[_N] - `v'[1])/`v'
-	}
-	
-	// Share of growth that's claims
-	di (claims_avg[_N] - claims_avg[1])/(prem_avg[_N] - prem_avg[1])
-
-
-// Range of state level growth
-	use ${ddPG}/PG_premseries_state_comp.dta, clear
-	keep if year==2024
-	hashsort prem_avg
-	list state prem_avg if inlist(_n,1,_N)
-
-	
-	// Average markups (and range)
-	cap drop mkup
-	gen mkup = prem_avg - claims_avg
-	gen mkup_pct = mkup/prem_avg
-	summ mkup*, d
-	
-	hashsort mkup
-	list state mkup if inlist(_n,1,_N)
-
-	
-// State growth rates
-	use ${ddPG}/PG_deltas_stateprem_comp.dta, clear
-	
-	
-e
-di 
-
-
-use 

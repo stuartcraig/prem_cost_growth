@@ -63,9 +63,25 @@ Analysis for Cooper and Craig (2026)
 ------------------------------------------------
 */	
 
+// Main figures
+	do ${scPG}/PG_figures.do
+	
+// Maps	
+	do ${scPG}/PG_maps.do
+	
+// Key stats for the manuscript	
+	do ${scPG}/PG_stats.do
 
 	
+/*
+------------------------------------------------
 
+Export user-friendly copies of the premiums
+and cost series
 
+------------------------------------------------
+*/	
+
+	do ${scPG}/PG_publicdata.do
 
 exit

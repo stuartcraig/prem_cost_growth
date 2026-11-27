@@ -13,7 +13,7 @@ if "`gct'"=="4" loc seg "comp"
 
 
 // Setup/directories
-	qui do ~/Dropbox/premium_growth/datawork/code/PG_main.do nodata
+	qui do ~/Dropbox/prem_cost_growth/code/PG_main.do nodata
 	
 // Maptile settings	
 	loc mapopt `"rangecolor(white `"${c2}"')  n(5) shrinkcolorscale(0.95)"'
@@ -24,7 +24,7 @@ if "`gct'"=="4" loc seg "comp"
 	cd ~/Documents/Stata/ado/personal/maptile_geographies
 	
 // Storage
-	cap mkdir ${oPG}/correction/maps
+	cap mkdir ${oPG}/maps
 	
 /*	
 --------------------------------------------	
@@ -47,15 +47,15 @@ Mapping yearly levels
 		// Levels
 		rename avgp_R2 prem_avg
 		maptile prem_avg, geo(statehex) `mapopt' `hexopt'
-		graph export ${oPG}/correction/maps/PG_map_stateprem_`seg'`y'_map_hex.png, width(2000) replace
-		graph export ${oPG}/correction/maps/PG_map_stateprem_`seg'`y'_map_hex.eps, replace
+		graph export ${oPG}/maps/PG_map_stateprem_`seg'`y'_map_hex.png, width(2000) replace
+		graph export ${oPG}/maps/PG_map_stateprem_`seg'`y'_map_hex.eps, replace
 		
 		
 		// Markups
 		qui gen mrkup = mkup_R2*100 - 100
 		maptile mrkup, geo(statehex) `mapopt' `hexopt' legd(1) 
-		graph export ${oPG}/correction/maps/PG_map_mrkup_`seg'_${lyr}.png, width(2000) replace
-		graph export ${oPG}/correction/maps/PG_map_mrkup_`seg'_${lyr}.eps, replace
+		graph export ${oPG}/maps/PG_map_mrkup_`seg'_${lyr}.png, width(2000) replace
+		graph export ${oPG}/maps/PG_map_mrkup_`seg'_${lyr}.eps, replace
 		
 		// Premium growth (percentage points)
 		use ${ddPG}/PG_premseries.dta, clear
@@ -66,24 +66,11 @@ Mapping yearly levels
 		gduplicates drop
 		
 		maptile prem_growth, geo(statehex) `mapopt' `hexopt' legd(1) 
-		graph export ${oPG}/correction/maps/PG_map_pgpct_`seg'_${lyr}.png, width(2000) replace
-		graph export ${oPG}/correction/maps/PG_map_pgpct_`seg'_${lyr}.eps, replace
+		graph export ${oPG}/maps/PG_map_pgpct_`seg'_${lyr}.png, width(2000) replace
+		graph export ${oPG}/maps/PG_map_pgpct_`seg'_${lyr}.eps, replace
 		
 		
 	}
-
 	
 exit
 
-
-
-// "255 208 171"
-
-// colorlist
-/*
-white 
-244 209 182
-238 186 146
-227 140 74
-217 95 2
-*/	
