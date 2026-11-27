@@ -2,7 +2,7 @@
 
 This repository contains code for cleaning and analyzing the MLR data from CMS/CCIIO. 
 
-Version 2.0: 20261127
+Version 2.0 (20261127)
 
 ## Contents
 
