@@ -6,7 +6,13 @@ Version 2.0: 20261127
 
 ## Contents
 
-## Data processing and quality issues
+
+
+### Available data series
+
+Each observation in the final data series (PG\_premseries.do)
+
+## Data sources, processing, and quality issues
 
 
 
