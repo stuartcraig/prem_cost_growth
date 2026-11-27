@@ -39,7 +39,9 @@ Stuart V Craig
 	}
 	
 	save ${rootdir}/PG_publicdata_full.dta, replace
+	outsheet using ${rootdir}/PG_publicdata_full.csv, comma replace
 	drop *part*
 	save ${rootdir}/PG_publicdata_clean.dta, replace
+	outsheet using ${rootdir}/PG_publicdata_clean.csv, comma replace	
 	
 exit

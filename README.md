@@ -1,12 +1,10 @@
 # Premium and Cost Growth
+Version 2.0 (20261127)
 
 This repository contains code for cleaning and analyzing the MLR data from CMS/CCIIO. 
 
-Version 2.0 (20261127)
-
-## Contents
-
-
+There are two main datasets available:
+- `PG_publicdata_clean.dta` and `PG_publicdata_clean.csv` contain
 
 ### Available data series
 

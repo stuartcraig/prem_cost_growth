@@ -72,6 +72,7 @@ Analysis for Cooper and Craig (2026)
 // Key stats for the manuscript	
 	do ${scPG}/PG_stats.do
 
+// Supplement 2: show examples of data errors and fixes
 	
 /*
 ------------------------------------------------
