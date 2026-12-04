@@ -70,8 +70,8 @@ Stuart V Craig
 		ylab(`xyrange',nogrid format(%12.0fc)) ///
 		xlab(`xyrange',nogrid format(%12.0fc)) ///
 		`yl' `xl' ///
-		xtitle("Mean premium growth, $", size(medlarge)) ///
-		ytitle("Mean health spending growth, $", size(medlarge)) ///
+		ytitle("Mean premium growth, $", size(medlarge)) ///
+		xtitle("Mean health spending growth, $", size(medlarge)) ///
 		legend(off)
 	graph export ${oPG}/PG_fig2.png, width(2000) replace
 	graph export ${oPG}/PG_fig2.eps, replace
